@@ -52,7 +52,7 @@ git archive v1.1.1 | tar -x -C /tmp/kac-run/script.bingebase
 cd /tmp/kac-run && /tmp/kac/bin/kodi-addon-checker --branch=matrix --PR script.bingebase
 ```
 
-The export must hold only `addon.xml`, `changelog.txt`, `icon.png`, `LICENSE.txt`, `README.md`, `service.py` and `resources/`. If anything else shows up, `.gitattributes` is missing a line.
+The export must hold only `addon.xml`, `changelog.txt`, `icon.png`, `LICENSE.txt`, `README.md`, `service.py`, `default.py` and `resources/`. If anything else shows up, `.gitattributes` is missing a line.
 
 ## Developer option: another server
 

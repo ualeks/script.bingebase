@@ -5,8 +5,9 @@ Prepared 11 Dec 2026. Nothing here has been submitted yet.
 ## Where things stand
 
 - The official repository (xbmc/repo-scripts, branch `matrix`) serves **1.0.2**. PR xbmc/repo-scripts#2798 was titled "1.0.3" but its `addon.xml` says 1.0.2. mirrors.kodi.tv serves `script.bingebase-1.0.2.zip` for matrix, nexus, omega and piers.
-- Never submitted: **1.0.3** and **1.0.4** (tags `v1.0.3`, `v1.0.4` on GitHub), **1.1.0** (commit 98fa0f7, local only, never pushed or released) and **1.1.1** (branch `fixes-1211`: the sync interval fix, the icon without an alpha channel, the `.pyc` files out of git, the 1.1.0 changelog entry).
+- Never submitted: **1.0.3** and **1.0.4** (tags `v1.0.3`, `v1.0.4` on GitHub), **1.1.0** (commit 98fa0f7, local only, never pushed or released) and **1.1.1** (branch `fixes-1211`: the sync interval fix, the icon without an alpha channel, the `.pyc` files out of git and a `.gitignore`, the 1.1.0 changelog entry). `SUBMISSION.md` and `.gitignore` stay in this repository only: the steps below remove them from the submitted folder (the checker warns about `.gitignore`).
 - The repository takes one version per pull request, and users get every change in between at once. So the submission is **1.1.1 only**; its `<news>` and `changelog.txt` already list 1.0.3 to 1.1.1.
+- **Owner's decision before submitting:** 1.1.0 (commit 98fa0f7) was never released anywhere, not on GitHub and not in the Kodi repository. Submitting 1.1.1 ships everything in 1.1.0 to every official-repository user at once, including Now Playing, which is on by default ("Show what I'm watching in Bingebase"). Whether that ships, and whether Now Playing stays on by default, is Aleks's call. Note also that the server only uses Kodi's Now Playing events once Kodi is in `NOW_PLAYING_SOURCES`.
 - `matrix` is the branch for the oldest Kodi the add-on supports (`xbmc.python` 3.0.0 = Kodi 19). Kodi 20 to 22 pick it up from there.
 
 ## Before the pull request
@@ -23,7 +24,7 @@ The repository's GitHub Action (`.github/workflows/addon-checker.yml` in xbmc/re
 kodi-addon-checker --branch=matrix --PR script.bingebase
 ```
 
-Reviewers then read the code (and an automated review comments on the PR). Rules that bit before or could bite: no pre-compiled files (`.pyc`), no files outside the whitelist (`.gitignore`, `.github`, `.claude`, `.DS_Store` all fail or warn), the icon must be solid (no alpha channel), 512x512 (256 to 512 allowed), the version must be higher than the one in the branch, and a single squashed commit titled `[script.bingebase] x.y.z`.
+Reviewers then read the code (and an automated review comments on the PR). Rules that bit before or could bite: no pre-compiled files (`.pyc`), no files outside the whitelist (`.gitignore`, `.github`, `.claude`, `.DS_Store` all fail or warn), the icon must be solid (no alpha channel), 512x512 (256 to 512 allowed), `<news>` at most 1500 characters (the schema check fails above that; 1.1.1 keeps 1.0.3 onwards there, `changelog.txt` has all), the version must be higher than the one in the branch, and a single squashed commit titled `[script.bingebase] x.y.z`.
 
 Result on 11 Dec 2026, run from a copy of the tracked files of `fixes-1211` (kodi-addon-checker 0.0.37):
 
@@ -42,7 +43,7 @@ python3 -m venv /tmp/kac && /tmp/kac/bin/pip install kodi-addon-checker
 mkdir -p /tmp/kac-run/script.bingebase
 cd /path/to/script.bingebase
 git archive v1.1.1 | tar -x -C /tmp/kac-run/script.bingebase
-rm /tmp/kac-run/script.bingebase/SUBMISSION.md
+rm /tmp/kac-run/script.bingebase/SUBMISSION.md /tmp/kac-run/script.bingebase/.gitignore
 cd /tmp/kac-run && /tmp/kac/bin/kodi-addon-checker --branch=matrix --PR script.bingebase
 ```
 
@@ -57,7 +58,7 @@ git switch -c script.bingebase-1.1.1 upstream/matrix
 git rm -r -q script.bingebase
 mkdir script.bingebase
 git -C ~/Work/script.bingebase archive v1.1.1 | tar -x -C script.bingebase
-rm script.bingebase/SUBMISSION.md
+rm script.bingebase/SUBMISSION.md script.bingebase/.gitignore
 git add script.bingebase
 git commit -m "[script.bingebase] 1.1.1"
 /tmp/kac/bin/kodi-addon-checker --branch=matrix --PR script.bingebase
@@ -75,4 +76,4 @@ If a reviewer asks for changes: fix them on `main` here, bump nothing unless ask
 ## After the merge
 
 - Check https://mirrors.kodi.tv/addons/matrix/script.bingebase/ serves `script.bingebase-1.1.1.zip`.
-- Then Kodi can go on in `NOW_PLAYING_SOURCES` on the server (Now Playing needs 1.1.0 or newer), and the Kodi page's note about the GitHub zip can say the repository has the newest version again.
+- Then Kodi can go on in `NOW_PLAYING_SOURCES` on the server (Now Playing needs 1.1.0 or newer), and the bingebase.com Kodi page can switch its install steps to the official repository first, with the GitHub zip as the fallback (its view keeps zip-first until then).

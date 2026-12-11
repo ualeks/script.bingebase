@@ -54,6 +54,10 @@ cd /tmp/kac-run && /tmp/kac/bin/kodi-addon-checker --branch=matrix --PR script.b
 
 The export must hold only `addon.xml`, `changelog.txt`, `icon.png`, `LICENSE.txt`, `README.md`, `service.py` and `resources/`. If anything else shows up, `.gitattributes` is missing a line.
 
+## Developer option: another server
+
+The add-on talks to `https://bingebase.com` (`DEFAULT_BASE_URL` in `resources/lib/utils.py`). To test against a local server, start Kodi with `BINGEBASE_BASE_URL` in its environment, for example `BINGEBASE_BASE_URL=http://127.0.0.1:3005 /Applications/Kodi.app/Contents/MacOS/Kodi`. It is read only when set, and only an `http://` or `https://` address is taken. The service then logs `Using the server <url> (BINGEBASE_BASE_URL)` at start. Pairing, scrobbles, Now Playing, the queue and the sync all use it. No setting shows it, so users never meet it.
+
 ## Test on a real Kodi first
 
 Run these on Kodi 19 (Python 3.8) and on Kodi 21, with the add-on installed from `script.bingebase-1.1.1.zip` (`python3 tools/build_repo.py <folder>`) and a debug log on. Each step names what to look for in `kodi.log` (lines start with `[script.bingebase]`) and in `addon_data/script.bingebase/scrobble_queue.json`.
